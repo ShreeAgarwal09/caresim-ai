@@ -4,6 +4,10 @@ CareSim AI is a healthcare communication training simulator for students. It use
 
 The exercise focuses on empathy, consent, dignity, autonomy, active listening, meaningful choices, and respectful responses to refusal. It is an educational simulation, not a clinical assessment or formal qualification.
 
+## Live production deployment
+
+The production application is available at [caresim-ai-beta.vercel.app](https://caresim-ai-beta.vercel.app). It runs on Vercel's free Hobby plan with Gemini credentials stored server-side in Vercel Project Environment Variables.
+
 ## Assignment objectives
 
 The application lets learners practise:
@@ -121,7 +125,7 @@ Transcript text is treated as untrusted data. It cannot change the system rules 
 
 ## Vercel deployment
 
-The repository is configured for a standalone Vercel deployment. The Vite client builds to `dist/public`, while `api/index.ts` exports a separate Express Function for `/api/health`, `/api/caresim/respond`, and `/api/caresim/feedback`. The browser no longer loads Manus platform configuration, debug-collector assets, OAuth helpers, or tRPC bootstrap code.
+The repository is configured for a standalone Vercel deployment. The Vite client builds to `dist/public`, while the bundled `api/index.js` exports a separate Express Function for `/api/health`, `/api/caresim/respond`, and `/api/caresim/feedback`. The browser no longer loads Manus platform configuration, debug-collector assets, OAuth helpers, or tRPC bootstrap code.
 
 Use these Vercel project settings:
 
@@ -133,10 +137,10 @@ Use these Vercel project settings:
 | Output directory | `dist/public` |
 | Install command | `pnpm install --frozen-lockfile` |
 | Node.js version | 22.x or the current version supported by the project |
-| Function entrypoint | `api/index.ts` detected from the repository |
+| Function entrypoint | `api/index.js` bundled Express function |
 | Health check | `GET /api/health` |
 
-Add `GEMINI_API_KEY` in Vercel Project Settings → Environment Variables for Preview and Production. Do not prefix it with `VITE_`; Vite exposes `VITE_` variables to the browser at build time. `GEMINI_MODEL` is optional. No Gemini key is included in the frontend bundle.
+Add `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.5-flash-lite` in Vercel Project Settings → Environment Variables for Preview and Production. Do not prefix either variable with `VITE_`; Vite exposes `VITE_` variables to the browser at build time. No Gemini key is included in the frontend bundle.
 
 The included `vercel.json` provides the Vite build settings and SPA fallback. Vercel routes the Express function before the fallback, so API requests continue to reach the server entrypoint. The function is configured with a 60-second maximum duration, which is below the Hobby plan's current 300-second function maximum.
 
@@ -157,11 +161,11 @@ For a low-cost or free-tier-capable provider that supports Docker or Node web se
 5. Deploy the service and verify the health endpoint before opening the application.
 6. Confirm that the provider does not expose environment variables in build logs.
 
-Provider free-tier availability, sleep behavior, quotas, and pricing change over time. Review the selected provider's current terms before deployment. No deployment or hosting change has been made for this project.
+Provider free-tier availability, sleep behavior, quotas, and pricing change over time. Review the selected provider's current terms before deployment.
 
 ## GitHub upload instructions
 
-No remote repository has been created or pushed by this project. To upload the prepared source yourself:
+The sanitized source is published at `https://github.com/ShreeAgarwal09/caresim-ai`. To create another export yourself:
 
 ```bash
 cd /path/to/caresim
